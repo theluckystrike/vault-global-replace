@@ -1,0 +1,382 @@
+/* Styles for Vault Global Replace */
+.vgr-modal {
+	width: min(920px, 95vw);
+}
+
+.vgr-presets-modal {
+	width: min(680px, 92vw);
+}
+
+.vgr-subtitle {
+	margin: 0 0 var(--size-4-3);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.vgr-presets-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	align-items: center;
+	padding: var(--size-4-2);
+	margin-bottom: var(--size-4-3);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+
+.vgr-presets-label {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.vgr-preset-select,
+.vgr-preset-name-input {
+	min-width: 150px;
+}
+
+.vgr-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-3);
+}
+
+.vgr-field-row {
+	display: grid;
+	grid-template-columns: 110px 1fr;
+	gap: var(--size-4-2);
+	align-items: center;
+}
+
+.vgr-label {
+	font-weight: var(--font-medium);
+	font-size: var(--font-ui-small);
+}
+
+.vgr-find-input,
+.vgr-replace-input {
+	width: 100%;
+	font-family: var(--font-monospace);
+}
+
+.vgr-toggles-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-3);
+	padding: var(--size-4-1) 0;
+}
+
+.vgr-toggle-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	font-size: var(--font-ui-small);
+	cursor: pointer;
+}
+
+.vgr-scope-panel {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--size-4-2);
+	padding: var(--size-4-2);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+
+.vgr-scope-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+}
+
+.vgr-scope-label {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.vgr-actions-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	align-items: center;
+	margin-bottom: var(--size-4-3);
+}
+
+.vgr-upgrade-card {
+	padding: var(--size-4-3);
+	margin-bottom: var(--size-4-3);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--interactive-accent);
+	border-radius: var(--radius-m);
+}
+
+.vgr-upgrade-title {
+	font-weight: var(--font-semibold);
+	margin-bottom: var(--size-4-1);
+}
+
+.vgr-upgrade-desc {
+	margin: 0 0 var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.vgr-upgrade-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	align-items: center;
+}
+
+.vgr-upgrade-link {
+	font-weight: var(--font-semibold);
+	color: var(--text-accent);
+}
+
+.vgr-error-banner {
+	padding: var(--size-4-2) var(--size-4-3);
+	margin-bottom: var(--size-4-3);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--text-error);
+	border-radius: var(--radius-s);
+	color: var(--text-error);
+	overflow-wrap: anywhere;
+}
+
+.vgr-summary,
+.vgr-result-summary {
+	padding: var(--size-4-2) var(--size-4-3);
+	margin-bottom: var(--size-4-2);
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-s);
+	font-weight: var(--font-medium);
+	font-size: var(--font-ui-small);
+}
+
+.vgr-file-list {
+	max-height: 360px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+	padding-right: var(--size-4-1);
+}
+
+.vgr-file-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-2);
+	background-color: var(--background-primary);
+}
+
+.vgr-file-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+.vgr-file-label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	font-weight: var(--font-semibold);
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.vgr-file-count {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.vgr-matches-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+}
+
+.vgr-match-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--size-4-2);
+	padding: var(--size-4-1) var(--size-4-2);
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+	cursor: pointer;
+}
+
+.vgr-match-body {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.vgr-match-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-1);
+	margin-bottom: var(--size-4-1);
+	font-size: var(--font-ui-smaller);
+}
+
+.vgr-match-loc {
+	color: var(--text-muted);
+}
+
+.vgr-arrow {
+	color: var(--text-muted);
+}
+
+.vgr-token-old,
+.vgr-line-old {
+	color: var(--text-error);
+}
+
+.vgr-token-new,
+.vgr-line-new {
+	color: var(--text-success);
+}
+
+.vgr-match-lines code {
+	display: block;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font-size: var(--font-ui-smaller);
+}
+
+.vgr-diff-scroll {
+	margin-top: var(--size-4-2);
+	overflow-x: auto;
+}
+
+.vgr-diff-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background-color: var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.vgr-diff-header {
+	padding: var(--size-4-1) var(--size-4-2);
+	background-color: var(--background-secondary);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	color: var(--text-muted);
+}
+
+.vgr-diff-cell {
+	display: flex;
+	gap: var(--size-4-2);
+	padding: 2px var(--size-4-2);
+	background-color: var(--background-primary);
+	font-size: var(--font-ui-smaller);
+	min-width: 0;
+}
+
+.vgr-diff-left.is-modified,
+.vgr-diff-left.is-removed {
+	background-color: var(--background-secondary);
+	color: var(--text-error);
+}
+
+.vgr-diff-right.is-modified,
+.vgr-diff-right.is-added {
+	background-color: var(--background-secondary);
+	color: var(--text-success);
+}
+
+.vgr-diff-lineno {
+	min-width: 26px;
+	text-align: right;
+	color: var(--text-faint);
+	font-family: var(--font-monospace);
+	user-select: none;
+}
+
+.vgr-diff-code {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.vgr-skip-row {
+	color: var(--text-warning);
+	font-size: var(--font-ui-smaller);
+	margin-top: var(--size-4-1);
+	overflow-wrap: anywhere;
+}
+
+.vgr-preset-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+}
+
+.vgr-preset-card {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2) var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+}
+
+.vgr-preset-title {
+	font-weight: var(--font-semibold);
+}
+
+.vgr-preset-meta {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	overflow-wrap: anywhere;
+}
+
+.vgr-preset-actions {
+	display: flex;
+	gap: var(--size-4-1);
+}
+
+.vgr-status-bar {
+	cursor: pointer;
+}
+
+@media (width <= 640px) {
+	.vgr-field-row,
+	.vgr-scope-panel {
+		grid-template-columns: 1fr;
+	}
+
+	.vgr-diff-grid {
+		min-width: 480px;
+	}
+}
+
+/* NoteMods What's new tab and settings card */
+.notemods-hello {
+	overflow-y: auto;
+}
+
+.notemods-hello-page {
+	max-width: var(--file-line-width);
+	margin: 0 auto;
+	padding: var(--size-4-6) var(--size-4-4);
+}
+
+.notemods-hello-sub,
+.notemods-hello-blurb {
+	color: var(--text-muted);
+}
+
+.notemods-hello-buttons .setting-item-control {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+}

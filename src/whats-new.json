@@ -1,0 +1,24 @@
+{
+	"id": "vault-global-replace",
+	"name": "Vault Global Replace",
+	"version": "1.0.0",
+	"changes": [
+		"Find and replace plain text across up to 50 matching notes per run with case-sensitive and whole-word toggles, per-file and per-match checkboxes, and atomic writes.",
+		"Turn on Pro for unlimited vault-wide batches, regular expressions with capture groups and ReDoS protection, folder/tag/frontmatter scope filters, and side-by-side diff previews.",
+		"Save reusable find and replace presets and revert applied batches in one click with external-edit conflict detection in Pro."
+	],
+	"tip": "Run \"Find and replace across notes\" from the command palette or click the ribbon icon to preview matches file by file before writing.",
+	"thanks": "Hi, I am Michael, a solo developer in Poland. Vault Global Replace is one of over 100 small plugins that I make. Thank you for keeping your notes clean and consistent with it.",
+	"related": [
+		{
+			"id": "properties-batch-wrangler",
+			"name": "Properties Batch Wrangler",
+			"blurb": "Batch insert, rename, delete, and transform YAML frontmatter properties across notes."
+		},
+		{
+			"id": "frontmatter-link-repair",
+			"name": "Frontmatter Link Repair",
+			"blurb": "Quote unquoted wiki links in YAML frontmatter with interactive previews."
+		}
+	]
+}

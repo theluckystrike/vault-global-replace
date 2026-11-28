@@ -1,0 +1,74 @@
+[
+	{
+		"feature": "plain-preview",
+		"caption": "Interactive vault-wide plain-text preview with per-file and per-match checkboxes.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.signOut(); const m = P.openReplaceModal(); window.__vgrModal = m; m.query.find = 'legacy-endpoint'; m.query.replaceWith = 'v2-gateway'; m.query.wholeWord = true; m.renderForm(); await m.runPreview(); return 'ok'; })()",
+		"wait": 800,
+		"after": "window.__vgrModal?.close(); 'ok'"
+	},
+	{
+		"feature": "selective-checkboxes",
+		"caption": "Exclude individual files or matches with checkboxes before writing atomically.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.signOut(); const m = P.openReplaceModal(); window.__vgrModal = m; m.query.find = 'legacy-endpoint'; m.query.replaceWith = 'v2-gateway'; m.renderForm(); await m.runPreview(); const cbs = m.contentEl.querySelectorAll('input[data-match]'); if (cbs[0]) { cbs[0].checked = false; cbs[0].dispatchEvent(new Event('change')); } return 'ok'; })()",
+		"wait": 800,
+		"after": "window.__vgrModal?.close(); 'ok'"
+	},
+	{
+		"feature": "regex-scope",
+		"caption": "Pro regular expression capture groups combined with folder, tag, and frontmatter scope filters.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.opts.http = async () => ({ status: 200, json: { data: { viewer: { login: 'demo-sponsor' }, user: { sponsorshipForViewerAsSponsor: { isActive: true, isOneTimePayment: false, tier: { name: '$5 a month', monthlyPriceInCents: 500 } } } } } }); app.secretStorage.setSecret('vault-global-replace-github-token', 'gho_' + '0'.repeat(36)); await P.pro.refreshNow(); const m = P.openRegexModal(); window.__vgrModal = m; m.query.find = '(\\\\d{4})/(\\\\d{2})/(\\\\d{2})'; m.query.replaceWith = '$1-$2-$3'; m.showScopePanel = true; m.scope = { folderPrefix: 'Vault Global Replace/Projects', tag: '#active', frontmatterFilter: 'status=review' }; m.renderForm(); await m.runPreview(); return 'ok'; })()",
+		"wait": 800,
+		"after": "window.__vgrModal?.close(); app.plugins.plugins['vault-global-replace'].pro.signOut(); 'ok'"
+	},
+	{
+		"feature": "diff-preview",
+		"caption": "Pro side-by-side diff preview pairing original and replaced lines with line numbers.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.opts.http = async () => ({ status: 200, json: { data: { viewer: { login: 'demo-sponsor' }, user: { sponsorshipForViewerAsSponsor: { isActive: true, isOneTimePayment: false, tier: { name: '$5 a month', monthlyPriceInCents: 500 } } } } } }); app.secretStorage.setSecret('vault-global-replace-github-token', 'gho_' + '0'.repeat(36)); await P.pro.refreshNow(); const m = P.openRegexModal(); window.__vgrModal = m; m.query.find = '(\\\\d{4})/(\\\\d{2})/(\\\\d{2})'; m.query.replaceWith = '$1-$2-$3'; m.showSideBySideDiff = true; m.renderForm(); await m.runPreview(); return 'ok'; })()",
+		"wait": 800,
+		"after": "window.__vgrModal?.close(); app.plugins.plugins['vault-global-replace'].pro.signOut(); 'ok'"
+	},
+	{
+		"feature": "presets-undo",
+		"caption": "Pro saved presets manager and one-click atomic batch undo.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.opts.http = async () => ({ status: 200, json: { data: { viewer: { login: 'demo-sponsor' }, user: { sponsorshipForViewerAsSponsor: { isActive: true, isOneTimePayment: false, tier: { name: '$5 a month', monthlyPriceInCents: 500 } } } } } }); app.secretStorage.setSecret('vault-global-replace-github-token', 'gho_' + '0'.repeat(36)); await P.pro.refreshNow(); await P.savePreset({ id: 'iso-dates', name: 'Convert slash dates to ISO', query: { find: '(\\\\d{4})/(\\\\d{2})/(\\\\d{2})', replaceWith: '$1-$2-$3', caseSensitive: false, wholeWord: false, useRegex: true }, scope: { folderPrefix: 'Projects', tag: '#active', frontmatterFilter: 'status=review' } }); window.__vgrModal = P.openPresetsModal(); return 'ok'; })()",
+		"wait": 800,
+		"after": "window.__vgrModal?.close(); app.plugins.plugins['vault-global-replace'].pro.signOut(); 'ok'"
+	},
+	{
+		"feature": "what-pro",
+		"caption": "Interactive What Pro adds window with sample demos.",
+		"note": "Projects/Q4 Roadmap.md",
+		"commands": ["vault-global-replace:what-pro-adds"],
+		"wait": 800,
+		"after": "document.querySelector('.modal.pf-whatpro .modal-close-button')?.click(); 'ok'"
+	},
+	{
+		"feature": "settings",
+		"caption": "Settings tab with default toggles, diff context options, quick actions, and Pro controls.",
+		"note": "Projects/Q4 Roadmap.md",
+		"eval": "app.setting.open(); app.setting.openTabById('vault-global-replace'); 'ok'",
+		"wait": 800,
+		"after": "app.setting.close(); 'ok'"
+	},
+	{
+		"feature": "vault-global-replace",
+		"caption": "Preview matches across notes, inspect side-by-side diffs, and apply changes atomically.",
+		"frames": [
+			{
+				"note": "Projects/Q4 Roadmap.md",
+				"eval": "(async () => { const P = app.plugins.plugins['vault-global-replace']; window.__vgrModal?.close(); P.pro.signOut(); const m = P.openReplaceModal(); window.__vgrModal = m; m.query.find = 'legacy-endpoint'; m.query.replaceWith = 'v2-gateway'; m.renderForm(); await m.runPreview(); return 'ok'; })()",
+				"hold": 1400
+			},
+			{
+				"note": "Projects/Q4 Roadmap.md",
+				"eval": "(async () => { window.__vgrModal?.close(); app.commands.executeCommandById('vault-global-replace:what-pro-adds'); return 'ok'; })()",
+				"hold": 1400
+			}
+		]
+	}
+]
