@@ -7,8 +7,8 @@ import type { ProUpgradeSurface } from './types';
 export const SPONSORS: SponsorsConfig = {
 	clientId: 'Ov23lic5UPGPZqhBlBGg',
 	sponsorLogin: 'theluckystrike',
-	minMonthlyUsd: 5,
-	oneTimeUsd: 15,
+	minMonthlyUsd: 9,
+	oneTimeUsd: 29,
 	oneTimeMonths: 0,
 	scope: 'read:user',
 };
@@ -16,7 +16,7 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro adds unlimited vault-wide batches, regular expressions with capture groups and ReDoS protection, folder/tag/frontmatter scope filters, side-by-side diff previews, saved presets, and one-click atomic undo.',
-	priceText: 'Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.',
+	priceText: 'Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.',
 };
 
 export function proUpgradeUrl(surface: ProUpgradeSurface): string {
